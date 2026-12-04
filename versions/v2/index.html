@@ -263,7 +263,7 @@ h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.04;letter-spacing:-.025
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .flt button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:.3s}
 .flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.flt small{opacity:.55;font-weight:500;margin-left:5px}
-.gal{columns:4 250px;column-gap:14px}
+.gal{columns:4 250px;column-gap:14px}@media(max-width:700px){.gal{columns:2;column-gap:8px}.gi{margin-bottom:8px;border-radius:12px}.gi span{display:none}.flt{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,18px));padding:0 max(5vw,18px) 4px;scrollbar-width:none}.flt button{flex:none}}
 .gi{break-inside:avoid;margin:0 0 14px;border-radius:16px;overflow:hidden;position:relative;background:var(--bg2);cursor:zoom-in;display:block;width:100%;border:0;padding:0;clip-path:inset(14% 0 0 0 round 16px);opacity:0;transition:clip-path 1.1s var(--ease),opacity .8s}
 .gi.in{clip-path:inset(0 round 16px);opacity:1}.nomo .gi{clip-path:none;opacity:1}
 .gi img{display:block;width:100%;height:auto;transition:transform 1.1s var(--ease)}.gi:hover img{transform:scale(1.06)}
@@ -609,16 +609,17 @@ const C={'Gates':['TSC-02-2048x1365.jpg','LW001-2048x1536.jpg','TSC-01-1-2048x15
  'System windows':['SW-002-2048x1186.jpg','SW-005.jpg','SW-009.jpg','Slide-and-fold.webp','SW-DOOR.jpg','SW-FW.jpg'],
  'Workshop & more':['itc-46-2-2048x1536.jpg','itc-45-2-2048x1536.jpg','itc-4-2048x1536.webp','itc-5-2048x1536.webp','itc-7-2048x1536.webp','itc-12-scaled.webp','itc-22-25-scaled.webp','itc-22-22-scaled.webp','itc-10-scaled.webp','itc-43-1-scaled.jpg','c2733fa7-d4e3-4ee9-9837-831fe7b95bb3.jpeg','2c445876-70e0-4c51-b105-707c5919d289.jpeg','da7ea29c-5e19-40eb-9ad8-b39e839e6ddf.jpeg','d1c374bb-ae68-4dae-9488-4fa5c05aabb7.jpeg','WhatsApp-Image-2024-03-13-at-16.42.49.jpeg']};
 const ALL=Object.entries(C).flatMap(([c,a])=>a.map(f=>({c,p:'2024/03/'+f})));
-let gcat='All',glim=16,gshown=[];
+const GP=innerWidth<700?8:16;let gcat='All',glim=GP,gshown=[];
 function gal(){const list=gcat==='All'?ALL:ALL.filter(x=>x.c===gcat);gshown=list.slice(0,glim);
  $('#gal').innerHTML=gshown.map((x,i)=>`<button class="gi" data-g="${i}" aria-label="Open photo: ${x.c}"><img src="${TH(x.p)}" data-r="${U+x.p}" alt="${x.c} by Tec Steel Craft, Chennai" loading="lazy" draggable="false"><span>${x.c}</span></button>`).join('');
  $('#gmore').parentNode.style.display=list.length>glim?'':'none';let bad=0;
  $('#gal').querySelectorAll('img').forEach(im=>{const ok=()=>im.classList.add('ok');im.complete&&im.naturalWidth?ok():im.addEventListener('load',ok);fb(im,()=>{im.parentNode.remove();if(++bad===gshown.length){$('#gnote').style.display='block';$('#gmore').parentNode.style.display='none'}})})}
 $('#flt').innerHTML=['All',...Object.keys(C)].map(c=>`<button data-c="${c}" aria-pressed="${c==='All'}">${c}<small>${c==='All'?ALL.length:C[c].length}</small></button>`).join('');
-$('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;gcat=b.dataset.c;glim=16;$('#flt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));gal()};
-$('#gmore').onclick=()=>{glim+=16;gal()};gal();
+$('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;gcat=b.dataset.c;glim=GP;$('#flt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));gal()};
+$('#gmore').onclick=()=>{glim+=GP;gal()};gal();
 
 $$('[data-c]').forEach(a=>{if(a.closest('#flt'))return;a.addEventListener('click',()=>{const m=$(`#flt button[data-c="${a.dataset.c}"]`)||$('#flt button[data-c="Gates"]');m&&m.click()})});
+if(innerWidth<760){const h=$('#hpi');h.dataset.m='2024/03/itc-22-28-2048x1536.webp';h.style.objectPosition='50% 55%'}
 document.querySelectorAll('img[data-m]').forEach(im=>{im.dataset.r=U+im.dataset.m;fb(im,()=>im.remove());im.src=TH(im.dataset.m)});
 
 /* form */
