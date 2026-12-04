@@ -591,7 +591,7 @@ const V=[['Bi-folding gate','Gate folds in half as it opens','2024/03/bi-folding
  ['Project clip','Recent work on site','2024/02/WhatsApp-Video-2023-04-03-at-5.12.22-PM.mp4',0],['Project clip','Recent work on site','2024/02/WhatsApp-Video-2023-04-03-at-5.12.24-PM.mp4',0]];
 
 const fv=$('#fv');let vi=0;
-$('#plist').innerHTML=V.map(([t,d,p],i)=>`<button class="pi" role="listitem" data-v="${i}" aria-current="${!i}"><span class="th" data-p="${p}"><img src="${PO(p)}" alt="" loading="lazy" draggable="false"></span><span><b>${t}</b><span>${d}</span></span></button>`).join('');
+$('#plist').innerHTML=V.map(([t,d,p],i)=>`<button class="pi" role="listitem" data-v="${i}" aria-current="${!i}"><span class="th" data-p="${p}"><img src="${PO(p)}" alt="" draggable="false"></span><span><b>${t}</b><span>${d}</span></span></button>`).join('');
 /* playlist thumbnails: poster image, or else the video's own frame, loaded one at a time */
 const tq=[];let tbusy=false,tgo=false;
 function tnext(){if(tbusy||!tgo||!tq.length)return;tbusy=true;const th=tq.shift(),v=document.createElement('video');
