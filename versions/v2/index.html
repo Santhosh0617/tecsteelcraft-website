@@ -199,7 +199,7 @@ h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.04;letter-spacing:-.025
 .plist{display:grid;gap:8px;max-height:min(62vh,600px);overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#3a4048 transparent}
 .pi{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:8px;border-radius:14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .3s}
 .pi:hover{background:#1f2328}.pi[aria-current=true]{background:#23282e;box-shadow:inset 3px 0 0 var(--spark)}
-.pi .th{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,#2a3038,#16191d)}.pi .th img{width:100%;height:100%;object-fit:cover}
+.pi .th{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,#2a3038,#16191d)}.pi .th img,.pi .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pi .th video{opacity:0;transition:opacity .5s}.pi .th video.ok{opacity:1}
 .pi .th::after{content:"";position:absolute;left:50%;top:50%;margin:-7px 0 0 -4px;border-left:11px solid #fff;border-block:7px solid transparent;opacity:.85}
 .pi b{display:block;font-size:15.5px}.pi span{font-size:13px;color:#9aa2ab}
 @media(max-width:900px){.vgrid{grid-template-columns:1fr}.plist{grid-auto-flow:column;grid-auto-columns:min(70vw,260px);max-height:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}.pi{grid-template-columns:1fr;scroll-snap-align:start}}
@@ -591,7 +591,16 @@ const V=[['Bi-folding gate','Gate folds in half as it opens','2024/03/bi-folding
  ['Project clip','Recent work on site','2024/02/WhatsApp-Video-2023-04-03-at-5.12.22-PM.mp4',0],['Project clip','Recent work on site','2024/02/WhatsApp-Video-2023-04-03-at-5.12.24-PM.mp4',0]];
 
 const fv=$('#fv');let vi=0;
-$('#plist').innerHTML=V.map(([t,d,p],i)=>`<button class="pi" role="listitem" data-v="${i}" aria-current="${!i}"><span class="th"><img src="${PO(p)}" alt="" loading="lazy" draggable="false" onerror="this.remove()"></span><span><b>${t}</b><span>${d}</span></span></button>`).join('');
+$('#plist').innerHTML=V.map(([t,d,p],i)=>`<button class="pi" role="listitem" data-v="${i}" aria-current="${!i}"><span class="th" data-p="${p}"><img src="${PO(p)}" alt="" loading="lazy" draggable="false"></span><span><b>${t}</b><span>${d}</span></span></button>`).join('');
+/* playlist thumbnails: poster image, or else the video's own frame, loaded one at a time */
+const tq=[];let tbusy=false,tgo=false;
+function tnext(){if(tbusy||!tgo||!tq.length)return;tbusy=true;const th=tq.shift(),v=document.createElement('video');
+ v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';
+ let done=false;const fin=ok=>{if(done)return;done=true;if(ok)v.classList.add('ok');else v.remove();tbusy=false;tnext()};
+ v.addEventListener('loadeddata',()=>fin(true));v.addEventListener('error',()=>fin(false));setTimeout(()=>fin(v.readyState>=2),9000);
+ th.append(v);v.src=U+th.dataset.p+'#t=1.5'}
+$$('#plist .th').forEach(th=>{const im=th.querySelector('img');const q=()=>{im.remove();tq.push(th);tnext()};im.addEventListener('error',q);if(im.complete&&!im.naturalWidth&&im.src)q()});
+const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tgo=true;tio.disconnect();tnext()}},{rootMargin:'600px 0px'});tio.observe($('#plist'));
 function vset(i,play){vi=i;const [t,d,p]=V[i];fv.dataset.tried='';fv.dataset.r=U+p+'#t=0.8';fv.poster=PO(p);fv.preload=play?'auto':'metadata';fv.src=VI(p);$('#ft').textContent=t;$('#fd').textContent=d;
  $$('#plist .pi').forEach((b,k)=>b.setAttribute('aria-current',k===i));if(play)fv.play().catch(()=>{})}
 fv.addEventListener('error',()=>{if(!fv.dataset.tried){fv.dataset.tried=1;fv.removeAttribute('poster');fv.src=fv.dataset.r;if(vin)fv.play().catch(()=>{})}});
