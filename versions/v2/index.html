@@ -176,11 +176,13 @@ h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.04;letter-spacing:-.025
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.tags span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px)}
 .sbar{margin:34px max(5vw,18px) 0;height:2px;background:#2a2f35;border-radius:2px;overflow:hidden;max-width:1280px}.sbar i{display:block;height:100%;background:var(--spark);transform-origin:left;transform:scaleX(0)}
 .spin.native .sstick{position:relative;height:auto;padding:clamp(72px,10vw,150px) 0}.spin.native .strack{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,18px);padding-bottom:12px;scrollbar-width:none}.spin.native .sp,.spin.native .slead{scroll-snap-align:start}.spin.native .sbar{display:none}
-@media(max-width:700px){.spin.native .strack{flex-wrap:nowrap}.slead{flex-basis:86vw}}
+.swh{display:none;align-items:center;gap:10px;margin-top:22px;font-size:14px;font-weight:600;color:var(--spark2)}.swh i{display:inline-block;animation:nudge 1.4s var(--ease) infinite;font-style:normal}@keyframes nudge{50%{transform:translateX(8px)}}
+.spin.native .swh{display:inline-flex}
+@media(max-width:700px){.spin.native .strack{flex-wrap:nowrap;gap:14px}.slead{flex-basis:64vw;padding-right:4px}.slead h2{font-size:32px}.slead .lede{font-size:15.5px}.sp{flex-basis:76vw;height:min(60vh,460px)}}
 </style>
 <section id="services" class="spin" aria-label="Services">
   <div class="sstick"><div class="strack drag" id="strack">
-    <div class="slead"><div class="eyebrow">What we make</div><h2 data-split>Everything steel, made to measure.</h2><p class="lede">Eight crafts under one roof. Scroll to walk through them, or tap any one to see that work in the gallery.</p></div>
+    <div class="slead"><div class="eyebrow">What we make</div><h2 data-split>Everything steel, made to measure.</h2><p class="lede">Eight crafts under one roof. Scroll to walk through them, or tap any one to see that work in the gallery.</p><span class="swh">Swipe to see all 8 <i>→</i></span></div>
   </div><div class="sbar"><i id="sbar"></i></div></div>
 </section>
 
@@ -686,6 +688,8 @@ function pinSize(){pinOn=!RM&&innerWidth>=900&&matchMedia('(pointer:fine), (min-
  if(pinOn){spin.style.height=(strack.scrollWidth-innerWidth+innerHeight)+'px'}else{spin.style.height='';strack.style.transform=''}}
 const pr=new ResizeObserver(pinSize);pr.observe(strack);addEventListener('resize',pinSize);pinSize();
 if(!pinOn)drag(strack);
+/* phones: nudge the services row once so people see there is more to the right */
+const nio=new IntersectionObserver(es=>{if(!es[0].isIntersecting||pinOn||RM)return;nio.disconnect();setTimeout(()=>{if(strack.scrollLeft>4)return;strack.style.scrollSnapType='none';strack.scrollTo({left:90,behavior:'smooth'});setTimeout(()=>{strack.scrollTo({left:0,behavior:'smooth'});setTimeout(()=>strack.style.scrollSnapType='',600)},650)},350)},{threshold:.6});nio.observe(strack);
 
 /* hero */
 const hero=$('.hero'),L=$('#leafL'),Rg=$('#leafR'),hpi=$('#hpi'),htxt=$('#htxt'),h2t=$('#h2t'),chip=$('#chip'),cue=$('#cue'),shade=$('#shade'),nav=$('#nav'),cv=$('#sparks'),cx=cv.getContext('2d'),gate=$('#gate');
