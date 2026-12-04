@@ -596,8 +596,8 @@ $('#plist').innerHTML=V.map(([t,d,p],i)=>`<button class="pi" role="listitem" dat
 const tq=[];let tbusy=false,tgo=false;
 function tnext(){if(tbusy||!tgo||!tq.length)return;tbusy=true;const th=tq.shift(),v=document.createElement('video');
  v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';
- let done=false;const fin=ok=>{if(done)return;done=true;if(ok)v.classList.add('ok');else v.remove();tbusy=false;tnext()};
- v.addEventListener('loadeddata',()=>fin(true));v.addEventListener('error',()=>fin(false));setTimeout(()=>fin(v.readyState>=2),9000);
+ let moved=false;const go=()=>{if(moved)return;moved=true;tbusy=false;tnext()};
+ v.addEventListener('loadeddata',()=>{v.classList.add('ok');go()});v.addEventListener('error',()=>{v.remove();go()});setTimeout(go,6000);
  th.append(v);v.src=U+th.dataset.p+'#t=1.5'}
 $$('#plist .th').forEach(th=>{const im=th.querySelector('img');const q=()=>{im.remove();tq.push(th);tnext()};im.addEventListener('error',q);if(im.complete&&!im.naturalWidth&&im.src)q()});
 const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tgo=true;tio.disconnect();tnext()}},{rootMargin:'600px 0px'});tio.observe($('#plist'));
