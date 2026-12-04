@@ -11,3 +11,4 @@ The page loads the converted files from `media/`, and falls back to the old tecs
 
 ## Contact details used
 +91 73587 66631 · info@tecsteelcraft.com · No. 30/2, Sivaramaiyar Street, Chettiyar Agaram, Chennai 600 077 · instagram.com/tecsteelcraft
+Trichy showroom: Caussanel Complex, 1/2 & 1/3, Amarar Jeeva Street, G-Corner Service Road, Ranjithapuram, TVS Tollgate, Trichy 620 020
